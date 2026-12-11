@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1f3d">
+  <meta name="description" content="Panel Docente instalable para gestionar, compartir y actualizar tus simuladores universitarios de Cálculo y Estadística.">
+  <title>Panel Docente · Mis Simuladores</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="icons/icon-192.png" alt="" width="34" height="34" style="border-radius:8px;">
+        </div>
+        <div>
+          <h1>Panel Docente · Mis Simuladores</h1>
+          <p>Centro de enlaces para estudiantes, servidores y guía paso a paso</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-glass" id="btnCheckServers">Comprobar servidores</button>
+        <button type="button" class="btn btn-gold" id="btnInstallPwa">Instalar en barra de tareas</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="nav-bar" aria-label="Secciones del panel">
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab active" data-panel="simuladores">Mis Simuladores</button>
+        <button type="button" class="nav-tab" data-panel="nuevo">Checklist: Nuevo Simulador</button>
+        <button type="button" class="nav-tab" data-panel="editar">Guía: Editar, Notas y Errores</button>
+      </div>
+      <div class="quick-links">
+        <a class="quick-link" href="https://script.google.com" target="_blank" rel="noopener">Google Apps Script ↗</a>
+        <a class="quick-link" href="https://drive.google.com/drive/search?q=Resultados%20Simulador" target="_blank" rel="noopener">Hojas de Notas (Drive) ↗</a>
+        <a class="quick-link" href="https://github.com/moisesvillena?tab=repositories" target="_blank" rel="noopener">Mis Repos GitHub ↗</a>
+      </div>
+    </nav>
+
+    <!-- ============ PANEL 1: MIS SIMULADORES ============ -->
+    <section id="panel-simuladores" class="panel active">
+      <div class="toolbar">
+        <div class="filter-pills" id="subjectFilters">
+          <button type="button" class="pill-btn active" data-filter="ALL">Todos</button>
+          <button type="button" class="pill-btn" data-filter="Cálculo">Cálculo (UDR)</button>
+          <button type="button" class="pill-btn" data-filter="Estadística">Estadística (ECOTEC)</button>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportBackup">Exportar respaldo</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddSimulator">+ Agregar simulador</button>
+        </div>
+      </div>
+
+      <div class="sim-grid" id="simGrid"></div>
+    </section>
+
+    <!-- ============ PANEL 2: CHECKLIST NUEVO SIMULADOR ============ -->
+    <section id="panel-nuevo" class="panel">
+      <div class="guide-shell">
+        <div class="guide-hero">
+          <h2>Pasos finales para crear y conectar un NUEVO simulador</h2>
+          <p>Marca cada casilla a medida que avanzas. Esta lista cubre exactamente los pasos finales en Google Apps Script y GitHub que más cuesta recordar (tu progreso se guarda automáticamente).</p>
+          <div class="check-progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="checklistProgress" style="width:0%;"></div></div>
+            <strong id="checklistLabel" style="font-size:0.88rem;">0 de 7 pasos</strong>
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetChecklist">Reiniciar checklist</button>
+          </div>
+        </div>
+
+        <div class="checklist" id="deployChecklist">
+          <label class="check-step" data-step="s1">
+            <input type="checkbox" data-step-cb="s1">
+            <div class="check-content">
+              <div class="check-title">1. Copiar el archivo Code.gs del nuevo repositorio</div>
+              <div class="check-desc">
+                Abre en GitHub el archivo <span class="ui-click">backend/google-apps-script/Code.gs</span> del nuevo simulador y haz clic en el ícono de <span class="ui-click">Copiar</span> arriba a la derecha del código.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s2">
+            <input type="checkbox" data-step-cb="s2">
+            <div class="check-content">
+              <div class="check-title">2. Crear un proyecto nuevo en Google Apps Script</div>
+              <div class="check-desc">
+                Entra a <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> → haz clic en <span class="ui-click">Proyecto nuevo</span> → borra las 3 líneas vacías que vienen por defecto → pega todo el código y presiona <span class="ui-click">Ctrl + S</span>. Ponle un nombre claro arriba (ej. <em>Servidor Simulador Integrales</em>).
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s3">
+            <input type="checkbox" data-step-cb="s3">
+            <div class="check-content">
+              <div class="check-title">3. Verificar el correo docente en las primeras líneas</div>
+              <div class="check-desc">
+                Revisa la línea 20 aproximadamente: <span class="ui-click">DOCENTE_EMAIL</span> debe tener <span class="ui-click">mvillenam@udr.edu.ec</span> (Cálculo) o <span class="ui-click">mvillena@ecotec.edu.ec</span> (Estadística).
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s4">
+            <input type="checkbox" data-step-cb="s4">
+            <div class="check-content">
+              <div class="check-title">4. Implementar como Aplicación Web (¡Paso más importante!)</div>
+              <div class="check-desc">
+                Arriba a la derecha haz clic en <span class="ui-click">Implementar</span> → <span class="ui-click">Nueva implementación</span> → ícono de engranaje → <span class="ui-click">Aplicación web</span>.<br>
+                Configura exactamente estas dos opciones:
+                <div class="callout warn">
+                  <strong>¡No olvidar!</strong><br>
+                  • Ejecutar como: <span class="ui-click">Yo (tu correo)</span><br>
+                  • Quién tiene acceso: <span class="ui-click">Cualquier persona</span> <em>(si queda en "Solo yo", a los estudiantes les dará error al iniciar el examen)</em>.
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s5">
+            <input type="checkbox" data-step-cb="s5">
+            <div class="check-content">
+              <div class="check-title">5. Autorizar los permisos de Google</div>
+              <div class="check-desc">
+                Haz clic en <span class="ui-click">Implementar</span> → <span class="ui-click">Autorizar acceso</span> → elige tu cuenta de Google. Si aparece la pantalla <em>"Google no verificó esta app"</em>, haz clic en <span class="ui-click">Configuración avanzada</span> → <span class="ui-click">Ir a [tu proyecto] (no seguro)</span> → <span class="ui-click">Permitir</span>.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s6">
+            <input type="checkbox" data-step-cb="s6">
+            <div class="check-content">
+              <div class="check-title">6. Copiar la URL terminada en /exec y pegarla en config.js</div>
+              <div class="check-desc">
+                Copia la <strong>URL de la aplicación web</strong> (empieza con <code>https://script.google.com/macros/s/...</code> y termina en <code>/exec</code>).<br>
+                Abre <span class="ui-click">config.js</span> en GitHub (ícono de lápiz), pégala dentro de <code>backendUrl: 'AQUI_TU_URL'</code> y haz clic en <span class="ui-click">Commit changes</span> (o pégamela en el chat para que yo lo haga por ti).
+              </div>
+            </div>
+          </label>
+
+          <label class="check-step" data-step="s7">
+            <input type="checkbox" data-step-cb="s7">
+            <div class="check-content">
+              <div class="check-title">7. Registrarlo en este Panel y comprobar el servidor</div>
+              <div class="check-desc">
+                Vuelve a la pestaña <strong>Mis Simuladores</strong>, haz clic en <span class="ui-click">+ Agregar simulador</span>, guarda sus enlaces y pulsa <span class="ui-click">Comprobar servidores</span> para ver el punto verde <strong>Activo</strong>.
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANEL 3: GUÍA EDITAR, INSTALAR Y ERRORES ============ -->
+    <section id="panel-editar" class="panel">
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>1. Cómo cambiar el correo o el tiempo de un simulador existente</h3>
+          <p style="font-size:0.89rem; color:var(--ink-secondary); margin-bottom:10px;">
+            Recuerda que el envío real del correo y el tiempo oficial del examen los controla <strong>Google Apps Script</strong>:
+          </p>
+          <ol>
+            <li>Abre <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> y entra al proyecto del simulador.</li>
+            <li>Arriba (líneas 18–25) cambia el valor que necesites:
+              <div class="code-snippet">DOCENTE_EMAIL: 'mvillena@ecotec.edu.ec',<br>EXAM_QUESTION_COUNT: 10,<br>EXAM_DURATION_MINUTES: 30,</div>
+            </li>
+            <li>Presiona <span class="ui-click">Ctrl + S</span> para guardar.</li>
+            <li>Haz clic en <span class="ui-click">Implementar</span> → <span class="ui-click">Administrar implementaciones</span> → ícono de <span class="ui-click">lápiz (Editar)</span>.</li>
+            <li>En <strong>Versión</strong> elige <span class="ui-click">Nueva versión</span> y pulsa <span class="ui-click">Implementar</span>.</li>
+          </ol>
+          <div class="callout warn">
+            <strong>Regla de oro:</strong> Cuando edites un simulador ya existente, usa siempre <strong>Administrar implementaciones → Lápiz → Nueva versión</strong>. Así la URL <code>/exec</code> NO cambia y tu página sigue funcionando sin tocar GitHub.
+          </div>
+          <p style="font-size:0.86rem; color:var(--ink-secondary); margin-top:10px;">
+            <em>Opcional:</em> Si también quieres cambiar el correo o los minutos que se muestran en pantalla, haz clic en <strong>Editar config.js</strong> en la tarjeta del simulador → ícono de lápiz en GitHub → <strong>Commit changes</strong>.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>2. Cómo agregar este Panel a tu barra de tareas (Windows / Mac)</h3>
+          <p style="font-size:0.89rem; color:var(--ink-secondary); margin-bottom:10px;">
+            Este panel es una <strong>App Web Instalable (PWA)</strong>. Una vez instalada se abre como programa propio y funciona incluso sin internet:
+          </p>
+          <ol>
+            <li>Abre este enlace en <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>.</li>
+            <li>Haz clic en el botón amarillo <span class="ui-click">Instalar en barra de tareas</span> arriba a la derecha (o en el ícono de monitor/flecha dentro de la barra de dirección del navegador).</li>
+            <li>Confirma haciendo clic en <span class="ui-click">Instalar</span>. Se abrirá una ventana independiente del Panel.</li>
+            <li>En Windows, haz <strong>clic derecho</strong> sobre el ícono del Panel en la barra de tareas inferior y elige <span class="ui-click">Anclar a la barra de tareas</span>.</li>
+          </ol>
+          <div class="callout ok">
+            <strong>¡Listo!</strong> A partir de ese momento lo abrirás con un solo clic desde tu barra de tareas igual que Word o Excel.
+          </div>
+        </article>
+
+        <article class="guide-card">
+          <h3>3. Dónde ver todas las notas de tus estudiantes</h3>
+          <ul>
+            <li>Cada simulador crea automáticamente una Hoja de Cálculo en tu <strong>Google Drive</strong> llamada:
+              <div class="code-snippet">Resultados - Simulador de Derivadas<br>Resultados - Simulador de Intervalos de Confianza<br>Resultados - Simulador de Prueba de Hipótesis</div>
+            </li>
+            <li>Usa el acceso directo <span class="ui-click">Hojas de Notas (Drive) ↗</span> de la barra superior para abrirlas al instante.</li>
+            <li>Además, cada examen te llega al correo con un <strong>PDF oficial compilado en LaTeX</strong> adjunto, listo para archivar o imprimir.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>4. Solución rápida a los 3 problemas más comunes</h3>
+          <ul>
+            <li><strong>Error: "No se pudo conectar con el servidor" al iniciar el examen:</strong><br>
+              En <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> → <span class="ui-click">Administrar implementaciones</span> → <span class="ui-click">Editar</span> → asegúrate de que <em>Quién tiene acceso</em> diga <span class="ui-click">Cualquier persona</span>.</li>
+            <li><strong>Sigue diciendo "Vista previa local" aunque ya pusiste la URL:</strong><br>
+              Es caché antigua del navegador. Presiona <span class="ui-click">Ctrl + Shift + R</span> para recargar limpio.</li>
+            <li><strong>Cambiaste el correo en Code.gs pero sigue llegando al correo anterior:</strong><br>
+              Faltó publicar la <strong>Nueva versión</strong> en <span class="ui-click">Implementar → Administrar implementaciones → Lápiz → Nueva versión</span>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL AGREGAR / EDITAR SIMULADOR ============ -->
+  <div class="modal-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="simModalTitle">Agregar nuevo simulador</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseSimModal">Cerrar ✕</button>
+      </div>
+      <form id="simForm">
+        <input type="hidden" id="simId">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="simTitle">Nombre del simulador *</label>
+            <input type="text" id="simTitle" class="input-control" required placeholder="Ej. Simulador de Integrales">
+          </div>
+          <div class="form-field">
+            <label for="simCategory">Área / Materia *</label>
+            <select id="simCategory" class="input-control">
+              <option value="Cálculo">Cálculo</option>
+              <option value="Estadística">Estadística</option>
+              <option value="Otra">Otra materia</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="simEmail">Correo donde llegan notas *</label>
+            <input type="email" id="simEmail" class="input-control" required placeholder="mvillena@ecotec.edu.ec">
+          </div>
+          <div class="form-field full">
+            <label for="simDesc">Descripción breve</label>
+            <input type="text" id="simDesc" class="input-control" placeholder="Ej. Integrales indefinidas, sustitución y por partes">
+          </div>
+          <div class="form-field full">
+            <label for="simUrl">Enlace público para estudiantes (GitHub Pages) *</label>
+            <input type="url" id="simUrl" class="input-control" required placeholder="https://moisesvillena.github.io/simulador-.../">
+          </div>
+          <div class="form-field full">
+            <label for="simRepo">Enlace del repositorio GitHub</label>
+            <input type="url" id="simRepo" class="input-control" placeholder="https://github.com/moisesvillena/simulador-...">
+          </div>
+          <div class="form-field full">
+            <label for="simScriptUrl">URL del servidor Google Apps Script (terminada en /exec)</label>
+            <input type="url" id="simScriptUrl" class="input-control" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btnDeleteSim" style="display:none;">Eliminar tarjeta</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-outline" id="btnCancelSimModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar simulador</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL DE INSTALACIÓN EN BARRA DE TAREAS ============ -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="installModalTitle">Cómo anclar este Panel a tu barra de tareas</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseInstallModal">Cerrar ✕</button>
+      </div>
+      <ol style="padding-left:20px; display:grid; gap:10px; font-size:0.92rem; color:var(--ink-secondary); margin-bottom:16px;">
+        <li>En <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>, busca el ícono de <strong>Instalar aplicación</strong> (un monitor pequeño con flecha o tres cuadros con un "+") al extremo derecho de la barra de direcciones arriba.</li>
+        <li>Haz clic en <span class="ui-click">Instalar</span>. El Panel se abrirá como una aplicación propia sin pestañas del navegador.</li>
+        <li>Haz <strong>clic derecho</strong> sobre su ícono en la barra de tareas de Windows y selecciona <span class="ui-click">Anclar a la barra de tareas</span>.</li>
+      </ol>
+      <div class="callout ok">
+        También puedes abrirlo en Edge desde el menú <span class="ui-click">⋯</span> → <span class="ui-click">Aplicaciones</span> → <span class="ui-click">Instalar este sitio como una aplicación</span>.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
