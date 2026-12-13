@@ -72,7 +72,7 @@
       email: 'mvillenam@udr.edu.ec',
       url: 'https://moisesvillena.github.io/simulador-factorizacion/',
       repo: 'https://github.com/moisesvillena/simulador-factorizacion',
-      scriptUrl: '',
+      scriptUrl: 'https://script.google.com/macros/s/AKfycbxkjP0agqIIqPadbJ1FVstUd1gJ923QZoZvq_K5Gsy_pwNI3n3Tqrcy3wByxC-rW8cF/exec',
       duration: '25 min'
     }
   ];
