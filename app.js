@@ -59,7 +59,7 @@
       email: 'mvillenam@udr.edu.ec',
       url: 'https://moisesvillena.github.io/simulador-ley-exponentes/',
       repo: 'https://github.com/moisesvillena/simulador-ley-exponentes',
-      scriptUrl: '',
+      scriptUrl: 'https://script.google.com/macros/s/AKfycbwCOncd6MKrhwFO5ioN84V7IKhOQhYay5J9F8FgbVMzSCvE_LbIFVQMpekuieWHW3v1/exec',
       duration: '25 min'
     }
   ];
