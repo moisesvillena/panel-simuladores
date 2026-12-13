@@ -48,6 +48,19 @@
       repo: 'https://github.com/moisesvillena/simulador-prueba-hipotesis',
       scriptUrl: 'https://script.google.com/macros/s/AKfycbwFyOFBIc3yqAO8Ufk2vkEgDziB6tZSQ86MNGmG_YNQyCAKvAR-UuLXtQ4yJ7iFQVCa/exec',
       duration: '35 min'
+    },
+    {
+      id: 'exponentes',
+      title: 'Simulador de Ley de los Exponentes',
+      category: 'Matemática / Álgebra',
+      institution: 'UDR',
+      stripe: 'stripe-exponentes',
+      desc: 'Matemática Básica · 20 plantillas paramétricas (potencias, cocientes algebraicos, exponente cero/negativo, fracciones, notación científica y radicales).',
+      email: 'mvillenam@udr.edu.ec',
+      url: 'https://moisesvillena.github.io/simulador-ley-exponentes/',
+      repo: 'https://github.com/moisesvillena/simulador-ley-exponentes',
+      scriptUrl: '',
+      duration: '25 min'
     }
   ];
 
@@ -61,7 +74,24 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Mezcla automática: agrega nuevos simuladores oficiales sin borrar ediciones del docente
+          let changed = false;
+          DEFAULT_SIMULATORS.forEach((def) => {
+            const existing = parsed.find((x) => x.id === def.id);
+            if (!existing) {
+              parsed.push(JSON.parse(JSON.stringify(def)));
+              changed = true;
+            } else if (!existing.scriptUrl && def.scriptUrl) {
+              existing.scriptUrl = def.scriptUrl;
+              changed = true;
+            }
+          });
+          if (changed) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+          }
+          return parsed;
+        }
       }
     } catch (_) {}
     return JSON.parse(JSON.stringify(DEFAULT_SIMULATORS));
@@ -109,7 +139,9 @@
   // ============ RENDERIZADO DE TARJETAS ============
   function renderSimulators() {
     const grid = document.getElementById('simGrid');
-    const filtered = simulators.filter((s) => activeFilter === 'ALL' || s.category === activeFilter);
+    const filtered = simulators.filter((s) =>
+      activeFilter === 'ALL' || s.institution === activeFilter || s.category === activeFilter
+    );
 
     if (filtered.length === 0) {
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-muted);">No hay simuladores en esta categoría. Usa "+ Agregar simulador" para añadir uno.</div>';
@@ -367,12 +399,13 @@
     document.getElementById('simForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('simId').value || ('sim_' + Date.now());
+      const catVal = document.getElementById('simCategory').value;
       const entry = {
         id,
         title: document.getElementById('simTitle').value.trim(),
-        category: document.getElementById('simCategory').value,
-        institution: document.getElementById('simCategory').value === 'Cálculo' ? 'UDR' : (document.getElementById('simCategory').value === 'Estadística' ? 'ECOTEC' : ''),
-        stripe: document.getElementById('simCategory').value === 'Cálculo' ? 'stripe-calculo' : (document.getElementById('simCategory').value === 'Estadística' ? 'stripe-estadistica' : 'stripe-custom'),
+        category: catVal,
+        institution: (catVal === 'Cálculo' || catVal === 'Matemática / Álgebra') ? 'UDR' : (catVal === 'Estadística' ? 'ECOTEC' : ''),
+        stripe: catVal === 'Cálculo' ? 'stripe-calculo' : (catVal === 'Matemática / Álgebra' ? 'stripe-exponentes' : (catVal === 'Estadística' ? 'stripe-estadistica' : 'stripe-custom')),
         email: document.getElementById('simEmail').value.trim(),
         desc: document.getElementById('simDesc').value.trim(),
         url: document.getElementById('simUrl').value.trim(),

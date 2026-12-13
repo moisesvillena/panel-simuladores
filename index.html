@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <!-- ============ BARRA SUPERIOR ============ -->
@@ -57,8 +57,8 @@
       <div class="toolbar">
         <div class="filter-pills" id="subjectFilters">
           <button type="button" class="pill-btn active" data-filter="ALL">Todos</button>
-          <button type="button" class="pill-btn" data-filter="Cálculo">Cálculo (UDR)</button>
-          <button type="button" class="pill-btn" data-filter="Estadística">Estadística (ECOTEC)</button>
+          <button type="button" class="pill-btn" data-filter="UDR">Cálculo y Álgebra (UDR)</button>
+          <button type="button" class="pill-btn" data-filter="ECOTEC">Estadística (ECOTEC)</button>
         </div>
         <div class="toolbar-right">
           <button type="button" class="btn btn-outline btn-sm" id="btnExportBackup">Exportar respaldo</button>
@@ -208,7 +208,7 @@
           <h3>3. Dónde ver todas las notas de tus estudiantes</h3>
           <ul>
             <li>Cada simulador crea automáticamente una Hoja de Cálculo en tu <strong>Google Drive</strong> llamada:
-              <div class="code-snippet">Resultados - Simulador de Derivadas<br>Resultados - Simulador de Intervalos de Confianza<br>Resultados - Simulador de Prueba de Hipótesis</div>
+              <div class="code-snippet">Resultados - Simulador de Derivadas<br>Resultados - Simulador de Ley de los Exponentes<br>Resultados - Simulador de Intervalos de Confianza<br>Resultados - Simulador de Prueba de Hipótesis</div>
             </li>
             <li>Usa el acceso directo <span class="ui-click">Hojas de Notas (Drive) ↗</span> de la barra superior para abrirlas al instante.</li>
             <li>Además, cada examen te llega al correo con un <strong>PDF oficial compilado en LaTeX</strong> adjunto, listo para archivar o imprimir.</li>
@@ -248,6 +248,7 @@
             <label for="simCategory">Área / Materia *</label>
             <select id="simCategory" class="input-control">
               <option value="Cálculo">Cálculo</option>
+              <option value="Matemática / Álgebra">Matemática / Álgebra</option>
               <option value="Estadística">Estadística</option>
               <option value="Otra">Otra materia</option>
             </select>
@@ -304,6 +305,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
