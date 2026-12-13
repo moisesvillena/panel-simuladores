@@ -1,8 +1,8 @@
-const CACHE_NAME = 'panel-simuladores-v5';
+const CACHE_NAME = 'panel-simuladores-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=3',
+  './styles.css?v=4',
   './app.js?v=5',
   './manifest.json',
   './icons/icon-192.png',
