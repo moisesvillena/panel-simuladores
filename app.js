@@ -61,6 +61,19 @@
       repo: 'https://github.com/moisesvillena/simulador-ley-exponentes',
       scriptUrl: 'https://script.google.com/macros/s/AKfycbwCOncd6MKrhwFO5ioN84V7IKhOQhYay5J9F8FgbVMzSCvE_LbIFVQMpekuieWHW3v1/exec',
       duration: '25 min'
+    },
+    {
+      id: 'factorizacion',
+      title: 'Simulador de Factorización',
+      category: 'Matemática / Álgebra',
+      institution: 'UDR',
+      stripe: 'stripe-factorizacion',
+      desc: 'Matemática Básica · 18 plantillas paramétricas (productos notables, factor común, agrupación, diferencia de cuadrados, TCP, trinomios, cubos e identidades).',
+      email: 'mvillenam@udr.edu.ec',
+      url: 'https://moisesvillena.github.io/simulador-factorizacion/',
+      repo: 'https://github.com/moisesvillena/simulador-factorizacion',
+      scriptUrl: '',
+      duration: '25 min'
     }
   ];
 

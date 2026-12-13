@@ -299,6 +299,7 @@ body {
 }
 .stripe-calculo { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
 .stripe-exponentes { background: linear-gradient(90deg, #9a3412, #ea580c); }
+.stripe-factorizacion { background: linear-gradient(90deg, #6b1638, #be185d); }
 .stripe-estadistica { background: linear-gradient(90deg, #0f766e, #14b8a6); }
 .stripe-hipotesis { background: linear-gradient(90deg, #4338ca, #6366f1); }
 .stripe-custom { background: linear-gradient(90deg, #b45309, #f59e0b); }
